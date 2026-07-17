@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4efe6" />
+    <title>审核管理 · 我的书架</title>
+    <link rel="stylesheet" href="styles.css?v=20260716-4" />
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">t</span>
+        <span>永乐的书--献给亡妻</span>
+      </a>
+      <span class="header-note">审核管理</span>
+    </header>
+
+    <main>
+      <!-- 密码登录 -->
+      <section id="login-section" class="admin-login">
+        <p class="eyebrow">ADMIN</p>
+        <h1>管理员登录</h1>
+        <form id="login-form" class="admin-login-form" novalidate>
+          <div class="form-group">
+            <label for="admin-password">管理密码</label>
+            <input id="admin-password" type="password" required autocomplete="off"
+              placeholder="请输入管理员密码" />
+          </div>
+          <button class="button primary" type="submit">登录</button>
+          <p id="login-error" class="form-error" hidden></p>
+        </form>
+      </section>
+
+      <!-- 审核面板 -->
+      <section id="review-section" class="review-section" hidden>
+        <div class="review-header">
+          <div>
+            <p class="eyebrow">REVIEW</p>
+            <h1>待审核作品</h1>
+          </div>
+          <div class="review-toolbar">
+            <span id="pending-count" class="badge"></span>
+            <button id="refresh-btn" class="button secondary" type="button">刷新</button>
+            <button id="logout-btn" class="button secondary" type="button">退出</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="review-list">
+          <p class="loading-message">加载中……</p>
+        </div>
+
+        <p id="review-empty" class="empty-state" hidden>没有待审核的作品。</p>
+      </section>
+
+      <!-- 书籍预览弹窗 -->
+      <dialog id="preview-dialog" class="modal preview-modal">
+        <div class="modal-inner">
+          <div class="modal-title-row">
+            <h2 id="preview-title"></h2>
+            <button id="preview-close" class="icon-button" type="button">&times;</button>
+          </div>
+          <div class="preview-body" id="preview-body"></div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; <span id="year"></span> 此网站献给我的亡妻</span>
+      <span>管理后台</span>
+    </footer>
+
+    <script src="admin.js?v=20260716-4" defer></script>
+  </body>
+</html>

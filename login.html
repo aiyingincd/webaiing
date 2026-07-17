@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4efe6" />
+    <title>登录 · Garbage期刊</title>
+    <link rel="stylesheet" href="styles.css?v=20260716-7" />
+  </head>
+  <body class="login-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Garbage期刊 首页">
+        <span class="brand-mark">G</span>
+        <span>Garbage期刊</span>
+      </a>
+      <a href="index.html" class="header-note" style="text-decoration:none">返回首页</a>
+    </header>
+
+    <main>
+      <section class="auth-section">
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active">登录</button>
+          <button id="tab-register" class="auth-tab">注册</button>
+        </div>
+
+        <!-- 登录表单 -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">用户名</label>
+            <input id="login-username" type="text" maxlength="20" required
+              placeholder="输入用户名" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">密码</label>
+            <input id="login-password" type="password" maxlength="100" required
+              placeholder="输入密码" autocomplete="current-password" />
+          </div>
+          <p id="login-error" class="form-error" hidden></p>
+          <button class="button primary auth-submit" type="submit">登录</button>
+        </form>
+
+        <!-- 注册表单 -->
+        <form id="register-form" class="auth-form" hidden novalidate>
+          <div class="form-group">
+            <label for="reg-username">用户名</label>
+            <input id="reg-username" type="text" maxlength="20" required
+              placeholder="2-20 个字符，中文/字母/数字/下划线" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">密码</label>
+            <input id="reg-password" type="password" maxlength="100" required
+              placeholder="至少 6 个字符" autocomplete="new-password" />
+          </div>
+          <p id="register-error" class="form-error" hidden></p>
+          <p id="register-success" class="form-success" hidden></p>
+          <button class="button primary auth-submit" type="submit">注册</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="login.js?v=20260716-7" defer></script>
+  </body>
+</html>

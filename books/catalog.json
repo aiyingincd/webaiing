@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lun-cai-si-ma-yi",
+    "title": "论踩死一只蚂蚁真的有那么轻松吗？",
+    "type": "幽默论文",
+    "description": "基于目标识别、足部动力学与蚂蚁规避行为的跨学科研究。如果说像踩死一只蚂蚁一样简单，那你得先发现蚂蚁、确认它是蚂蚁、预测它的轨迹——每一步都可能翻车。",
+    "palette": 0,
+    "characters": 5396,
+    "minutes": 11,
+    "adult": false
+  },
+  {
+    "id": "lun-mei-nu-gai-lv",
+    "title": "论从小学到大学同班女同学中出现美女的概率",
+    "type": "幽默论文",
+    "description": "一项关于重复分班、主观审美与记忆偏差的概率心理学研究。用数学证明为什么你觉得班上没有美女，可能只是因为你标准太高、记性不好，或者根本没注意过。",
+    "palette": 2,
+    "characters": 6988,
+    "minutes": 14,
+    "adult": false
+  },
+  {
+    "id": "wang-hong-yan-jiu",
+    "title": "论我为什么会爱上一个女网红",
+    "type": "幽默论文",
+    "description": "单相思是我一生爱情的写照。",
+    "palette": 4,
+    "characters": 8645,
+    "minutes": 18,
+    "adult": false
+  },
+  {
+    "id": "ping-tai-cha-yi",
+    "title": "从转转女团四人粉丝差异看B站与抖音的用户画像与审美机制",
+    "type": "幽默论文",
+    "description": "从粉丝量抖音与B站用户群像。",
+    "palette": 7,
+    "characters": 7676,
+    "minutes": 16,
+    "adult": false
+  }
+]

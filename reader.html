@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3eb" />
+    <meta name="robots" content="index,follow" />
+    <title>Garbage期刊 · 阅读</title>
+    <link rel="stylesheet" href="styles.css?v=20260716-6" />
+  </head>
+  <body class="reader-page">
+    <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    <header class="reader-header">
+      <a class="reader-back" href="index.html" aria-label="返回期刊">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+        <span>期刊</span>
+      </a>
+      <p id="header-title" class="reader-current-title">正在打开……</p>
+      <div class="reader-tools" aria-label="阅读设置">
+        <button id="library-button" type="button" aria-label="打开论文目录">目录</button>
+        <button id="font-down" type="button" aria-label="缩小字号">A−</button>
+        <button id="font-up" type="button" aria-label="放大字号">A＋</button>
+        <button id="theme-toggle" type="button" aria-label="切换明暗主题">夜间</button>
+      </div>
+    </header>
+
+    <main class="reader-main">
+      <div id="reader-loading" class="reader-loading">正在加载论文……</div>
+      <article id="reader-content" class="reader-content" hidden>
+        <header class="book-title-page">
+          <div id="reader-cover" class="reader-cover" aria-label="封面占位">
+            <span>GARBAGE</span>
+          </div>
+          <div class="title-details">
+            <p class="eyebrow">TRASH ACADEMY</p>
+            <h1 id="book-title"></h1>
+            <p id="book-meta" class="book-meta"></p>
+          </div>
+        </header>
+        <div id="book-text" class="book-text"></div>
+        <footer class="reading-end">
+          <span>完</span>
+          <p>感谢你读到这里。欢迎随时回来翻阅更多不正经论文。</p>
+          <div class="end-actions">
+            <a href="index.html">返回期刊</a>
+            <a id="next-book" href="index.html">阅读下一篇</a>
+          </div>
+        </footer>
+      </article>
+      <div id="reader-error" class="reader-error" hidden>
+        <h1>这篇论文暂时无法打开</h1>
+        <p>请返回期刊重新选择。</p>
+        <a href="index.html">返回期刊</a>
+      </div>
+    </main>
+
+    <dialog id="content-warning" class="modal warning-modal">
+      <div class="modal-inner">
+        <p class="eyebrow">CONTENT NOTICE</p>
+        <h2>阅读前提示</h2>
+        <p>本作品含成人内容或强烈情节，仅适合能够接受相关内容的成年读者。</p>
+        <div class="modal-actions">
+          <a href="index.html" class="button secondary">返回期刊</a>
+          <button id="warning-confirm" class="button primary" type="button">我已了解，继续阅读</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="library-dialog" class="modal library-modal">
+      <div class="modal-inner">
+        <div class="modal-title-row">
+          <div>
+            <p class="eyebrow">TRASH ACADEMY</p>
+            <h2>论文目录</h2>
+          </div>
+          <button id="library-close" class="icon-button" type="button" aria-label="关闭目录">×</button>
+        </div>
+        <nav id="reader-library" class="reader-library" aria-label="论文目录"></nav>
+      </div>
+    </dialog>
+
+    <div id="resume-toast" class="toast" role="status" hidden>已回到上次阅读的位置</div>
+    <script src="reader.js?v=20260716-6" defer></script>
+  </body>
+</html>
