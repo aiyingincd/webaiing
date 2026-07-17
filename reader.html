@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f3eb" />
     <meta name="robots" content="index,follow" />
     <title>Garbage期刊 · 阅读</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-6" />
+    <link rel="stylesheet" href="styles.css?v=20260716-8" />
   </head>
   <body class="reader-page">
     <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -46,6 +46,29 @@
             <a id="next-book" href="index.html">阅读下一篇</a>
           </div>
         </footer>
+
+        <section class="comments-section" id="comments-section">
+          <h2 id="comments-count">评论</h2>
+
+          <div id="comment-login-hint" class="comment-login-hint" hidden>
+            <span>发表评论需要先</span>
+            <a href="login.html">登录</a>
+          </div>
+
+          <form id="comment-form" class="comment-form" novalidate>
+            <textarea id="comment-input" maxlength="2000" rows="3"
+              placeholder="写点读后感……" required></textarea>
+            <div class="comment-form-actions">
+              <span id="comment-hint" class="form-hint"></span>
+              <button class="button primary" type="submit">发表评论</button>
+            </div>
+          </form>
+
+          <div id="comments-list" class="comments-list">
+            <p class="loading-message">加载评论中……</p>
+          </div>
+          <p id="comments-empty" class="empty-state" hidden>还没有评论，来抢个沙发吧。</p>
+        </section>
       </article>
       <div id="reader-error" class="reader-error" hidden>
         <h1>这篇论文暂时无法打开</h1>
@@ -80,6 +103,6 @@
     </dialog>
 
     <div id="resume-toast" class="toast" role="status" hidden>已回到上次阅读的位置</div>
-    <script src="reader.js?v=20260716-6" defer></script>
+    <script src="reader.js?v=20260716-8" defer></script>
   </body>
 </html>

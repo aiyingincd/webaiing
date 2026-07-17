@@ -95,6 +95,18 @@ function renderLibrary() {
   nav.replaceChildren(...links);
 }
 
+function formatDate(iso) {
+  const d = new Date(iso);
+  const now = new Date();
+  const diff = now - d;
+  if (diff < 60000) return "刚刚";
+  if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`;
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小时前`;
+  const opts = { month: "2-digit", day: "2-digit" };
+  if (d.getFullYear() !== now.getFullYear()) opts.year = "numeric";
+  return d.toLocaleDateString("zh-CN", opts);
+}
+
 function renderBook(book) {
   currentBook = book;
   document.title = `${book.title} · Garbage期刊`;
@@ -121,7 +133,108 @@ function renderBook(book) {
   } else {
     restoreProgress();
   }
+
+  loadComments();
 }
+
+// ===== 评论功能 =====
+function getAuth() {
+  const token = localStorage.getItem("auth-token");
+  const username = localStorage.getItem("auth-username");
+  return token && username ? { token, username } : null;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function renderComments(comments) {
+  const list = document.querySelector("#comments-list");
+  const empty = document.querySelector("#comments-empty");
+  const count = document.querySelector("#comments-count");
+
+  count.textContent = `评论 (${comments.length})`;
+  empty.hidden = comments.length > 0;
+
+  if (comments.length === 0) {
+    list.innerHTML = "";
+    return;
+  }
+
+  list.innerHTML = comments.map((c) => `
+    <div class="comment-item">
+      <div class="comment-header">
+        <span class="comment-author">${escapeHtml(c.username)}</span>
+        <span class="comment-time">${formatDate(c.createdAt)}</span>
+      </div>
+      <p class="comment-body">${escapeHtml(c.content)}</p>
+    </div>
+  `).join("");
+}
+
+async function loadComments() {
+  try {
+    const resp = await fetch(`/api/books/${encodeURIComponent(bookId)}/comments`);
+    const comments = resp.ok ? await resp.json() : [];
+    renderComments(comments);
+  } catch {
+    document.querySelector("#comments-list").innerHTML = '<p class="loading-message">评论加载失败</p>';
+  }
+}
+
+function setupCommentForm() {
+  const user = getAuth();
+  const form = document.querySelector("#comment-form");
+  const loginHint = document.querySelector("#comment-login-hint");
+  const input = document.querySelector("#comment-input");
+
+  if (user) {
+    form.hidden = false;
+    loginHint.hidden = true;
+    input.placeholder = `${user.username}，写点读后感……`;
+  } else {
+    form.hidden = true;
+    loginHint.hidden = false;
+  }
+}
+
+document.querySelector("#comment-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const user = getAuth();
+  if (!user) return;
+
+  const input = document.querySelector("#comment-input");
+  const content = input.value.trim();
+  if (!content) return;
+
+  const btn = document.querySelector("#comment-form .button");
+  btn.disabled = true;
+  btn.textContent = "发表中……";
+
+  try {
+    const resp = await fetch(`/api/books/${encodeURIComponent(bookId)}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${user.token}` },
+      body: JSON.stringify({ content }),
+    });
+
+    if (resp.ok) {
+      input.value = "";
+      loadComments();
+    } else {
+      const err = await resp.json();
+      document.querySelector("#comment-hint").textContent = err.error || "发表失败";
+    }
+  } catch {
+    document.querySelector("#comment-hint").textContent = "网络错误";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "发表评论";
+    setTimeout(() => { document.querySelector("#comment-hint").textContent = ""; }, 3000);
+  }
+});
 
 async function loadCatalog() {
   const results = await Promise.allSettled([
@@ -195,4 +308,5 @@ document.querySelector("#theme-toggle").addEventListener("click", () => {
 setTheme(localStorage.getItem("reader-theme") || "light");
 setFontSize(Number(localStorage.getItem("reader-font-size") || 20));
 addEventListener("scroll", requestProgressUpdate, { passive: true });
+setupCommentForm();
 loadBook();
